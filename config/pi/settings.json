@@ -22,11 +22,10 @@
     "azure-foundry/gpt-5.6-sol",
     "azure-foundry/gpt-5.6-terra",
     "azure-foundry/gpt-5.6-luna",
-    "antigravity/gemini-3.7-flash",
-    "antigravity/gemini-3.1-pro",
-    "antigravity/claude-opus-4-6",
-    "antigravity/claude-sonnet-4-6",
-    "antigravity/gpt-oss-120b"
+    "antigravity/gpt-oss-120b",
+    "antigravity/gemini-4-neon",
+    "antigravity/gemini-4-argon",
+    "antigravity/gemini-4-hydrogen"
   ],
   "modelPricing": {
     "gpt-5.4": {
@@ -55,12 +54,17 @@
       "limitUsd": 20
     }
   },
-  "lastChangelogVersion": "0.85.1",
+  "lastChangelogVersion": "1.6.0",
   "packages": [
     "npm:pi-web-access",
     "npm:context-mode",
     "git:github.com/DietrichGebert/ponytail@6da37bfa7d0282522c7785759f4d2f1544015354",
     "git:github.com/Tiziano-AI/pi-multiagent",
     "npm:pi-antigravity"
-  ]
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"git:github.com/Tiziano-AI/pi-multiagent\",\"scope\":\"user\"}": "0.9.8"
+  },
+  "hideThinkingBlock": true
 }

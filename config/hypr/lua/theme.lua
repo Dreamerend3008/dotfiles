@@ -49,13 +49,11 @@ hl.config({
         smart_split = false,
         smart_resizing = true,
         force_split = 0,
-        special_scale_factor = 0.8,
     },
     master = {
         new_status = "master",
         orientation = "left",
         mfact = 0.55,
-        special_scale_factor = 0.8,
     },
     group = {
         insert_after_current = true,
@@ -105,6 +103,8 @@ hl.config({
         force_zero_scaling = true,
     },
 })
+
+hl.workspace_rule({ workspace = "special:magic", gaps_in = 10, gaps_out = 40 })
 
 hl.curve("easeOutExpo", { type = "bezier", points = { { 0.16, 1 }, { 0.3, 1 } } })
 hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0 }, { 0.35, 1 } } })
