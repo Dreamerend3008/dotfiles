@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Interactive Rofi menu for switching Hyprland keyboard layouts
+# Windows-style keyboard layout switcher: immediately cycles layout and shows
+# a coffee-themed Dunst menu highlighting the active layout (no arrows/Enter needed).
 # Usage: kb-layout.sh [--self-test]
 
 set -euo pipefail
@@ -15,7 +16,6 @@ layout_label() {
     esac
 }
 
-# Match Hyprland's active_keymap string to a layout code index
 find_active_index() {
     local active_keymap="$1"
     shift
@@ -30,11 +30,29 @@ find_active_index() {
     echo 0
 }
 
+format_menu() {
+    local selected="$1" accent="$2" muted="$3"
+    shift 3
+    local codes=("$@")
+    local i label out=""
+    for i in "${!codes[@]}"; do
+        label="$(layout_label "${codes[$i]}")"
+        if [[ "${i}" -eq "${selected}" ]]; then
+            out+="<span foreground='${accent}'><b>▸ ${label}</b></span>"
+        else
+            out+="<span foreground='${muted}'>  ${label}</span>"
+        fi
+        (( i + 1 < ${#codes[@]} )) && out+=$'\n'
+    done
+    printf '%s' "${out}"
+}
+
 if [[ "${1:-}" == "--self-test" ]]; then
     [[ "$(find_active_index "English (US)" us es)" == "0" ]]
     [[ "$(find_active_index "Spanish" us es)" == "1" ]]
-    [[ "$(layout_label us)" == "us — English (US)" ]]
-    [[ "$(layout_label es)" == "es — Spanish" ]]
+    menu_out="$(format_menu 1 "#d98a54" "#8b7c70" us es)"
+    [[ "${menu_out}" == *"▸ es — Spanish"* ]]
+    [[ "${menu_out}" == *"  us — English (US)"* ]]
     echo "ok"
     exit 0
 fi
@@ -50,21 +68,16 @@ count="${#codes[@]}"
 active_idx="$(find_active_index "${active_keymap}" "${codes[@]}")"
 next_idx=$(( (active_idx + 1) % count ))
 
-menu=""
-for i in "${!codes[@]}"; do
-    prefix="  "
-    [[ "${i}" -eq "${active_idx}" ]] && prefix="● "
-    menu+="${prefix}$(layout_label "${codes[$i]}")"$'\n'
-done
+hyprctl switchxkblayout all "${next_idx}" >/dev/null
 
-choice="$(printf '%s' "${menu}" | "${SCRIPT_DIR}/theme.sh" rofi \
-    -dmenu -i -p "Keyboard" \
-    -selected-row "${next_idx}" \
-    -format i \
-    -theme-str "window { width: 320px; } listview { lines: ${count}; }")" || exit 0
+mode="$("${SCRIPT_DIR}/theme.sh" get)"
+if [[ "${mode}" == "light" ]]; then
+    accent="#8c522c"
+    muted="#6b5a4e"
+else
+    accent="#d98a54"
+    muted="#8b7c70"
+fi
 
-[[ -n "${choice}" ]] || exit 0
-
-hyprctl switchxkblayout all "${choice}" >/dev/null
-notify-send -r "${NOTIFY_ID}" -a "Keyboard" -t 1500 \
-    "Keyboard Layout" "$(layout_label "${codes[$choice]}")" || true
+body="$(format_menu "${next_idx}" "${accent}" "${muted}" "${codes[@]}")"
+notify-send -r "${NOTIFY_ID}" -a "Keyboard" -t 1400 "Keyboard Layout" "${body}" || true

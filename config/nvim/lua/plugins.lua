@@ -17,23 +17,6 @@
 
 require("lazy").setup({
   -- ╭─────────────────────────────────────────────────────────────────────────╮
-  -- │ 🎨 COLORSCHEME                                                          │
-  -- │                                                                          │
-  -- │ GitHub's dark theme - clean and easy on the eyes                        │
-  -- ╰─────────────────────────────────────────────────────────────────────────╯
-  {
-    "projekt0n/github-nvim-theme",
-    lazy = false,           -- Load immediately (not lazily)
-    priority = 1000,        -- Load before other plugins
-    config = function()
-      require("github-theme").setup({
-        options = { style = "dark_default" },
-      })
-      vim.cmd("colorscheme github_dark_default")
-    end,
-  },
-
-  -- ╭─────────────────────────────────────────────────────────────────────────╮
   -- │ 🔧 LSP (Language Server Protocol)                                       │
   -- │                                                                          │
   -- │ Provides: code completion, go-to-definition, find references, etc.      │

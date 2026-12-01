@@ -33,33 +33,42 @@ hyprlock_conf() {
     [[ "$1" == "light" ]] && echo "${HOME}/.config/hypr/hyprlock-light.conf" || echo "${HOME}/.config/hypr/hyprlock.conf"
 }
 
+set_json_field() {
+    local file="$1" key="$2" val="$3"
+    [[ -f "${file}" ]] && command -v jq >/dev/null 2>&1 || return 0
+    local target tmp
+    target="$(realpath "${file}")"
+    tmp="$(mktemp "${target}.XXXXXX")"
+    if jq --arg k "${key}" --arg v "${val}" '.[$k] = $v' "${target}" > "${tmp}"; then
+        mv "${tmp}" "${target}"
+    else
+        rm -f "${tmp}"
+    fi
+}
+
 apply_theme() {
     local mode="$1"
     local reload_hypr="${2:-yes}"
+    local pi_theme vscode_theme
 
     # GTK + Ghostty (Ghostty auto-switches on color-scheme)
     if [[ "${mode}" == "light" ]]; then
         gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
         gsettings set org.gnome.desktop.interface gtk-theme 'Breeze'
         pi_theme="bearded-coffee-light"
+        vscode_theme="Bearded Theme Coffee Cream"
     else
         gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
         gsettings set org.gnome.desktop.interface gtk-theme 'Breeze-Dark'
         pi_theme="bearded-coffee-night"
+        vscode_theme="Bearded Theme Coffee"
     fi
 
-    # Pi (settings.json is an out-of-store symlink)
-    local pi_settings="${HOME}/.pi/agent/settings.json"
-    if [[ -f "${pi_settings}" ]] && command -v jq >/dev/null 2>&1; then
-        local pi_target tmp
-        pi_target="$(realpath "${pi_settings}")"
-        tmp="$(mktemp "${pi_target}.XXXXXX")"
-        if jq --arg t "${pi_theme}" '.theme = $t' "${pi_target}" > "${tmp}"; then
-            mv "${tmp}" "${pi_target}"
-        else
-            rm -f "${tmp}"
-        fi
-    fi
+    set_json_field "${HOME}/.pi/agent/settings.json" "theme" "${pi_theme}"
+    set_json_field "${HOME}/.config/Code/User/settings.json" "workbench.colorTheme" "${vscode_theme}"
+
+    # Neovim (live-reloads coffee dark/light via SIGUSR1)
+    pkill -USR1 -x nvim 2>/dev/null || true
 
     # Waybar
     pkill -x waybar 2>/dev/null || true
