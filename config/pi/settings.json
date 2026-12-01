@@ -20,7 +20,7 @@
     "antigravity/gemini-4-argon",
     "antigravity/gemini-4-hydrogen"
   ],
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.7.0",
   "packages": [
     "npm:pi-web-access",
     "npm:context-mode",

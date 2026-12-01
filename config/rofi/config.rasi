@@ -10,4 +10,4 @@ configuration {
     matching: "fuzzy";
 }
 
-@theme "catppuccin-mocha"
+@theme "coffee-dark"

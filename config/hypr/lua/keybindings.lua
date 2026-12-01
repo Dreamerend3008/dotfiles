@@ -28,14 +28,15 @@ bind("Print", hl.dsp.exec_cmd(home .. "/dotfiles/config/hypr/scripts/screenshot.
 bind(mainMod .. " + Print", hl.dsp.exec_cmd(home .. "/dotfiles/config/hypr/scripts/screenshot.sh monitor"))
 bind("ALT + Print", hl.dsp.exec_cmd(home .. "/dotfiles/config/hypr/scripts/screenshot.sh window"))
 
-bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd("hyprlock --grace 5"))
+bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/theme.sh hyprlock --grace 5"))
 bind(mainMod .. " + N", hl.dsp.exec_cmd("dunstctl set-paused toggle"))
-bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("wlogout -b 2"))
-bind(mainMod .. " + C", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -theme catppuccin-mocha | cliphist decode | wl-copy"))
+bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/theme.sh wlogout -b 2"))
+bind(mainMod .. " + C", hl.dsp.exec_cmd("cliphist list | " .. home .. "/.config/hypr/scripts/theme.sh rofi -dmenu | cliphist decode | wl-copy"))
 bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("cliphist wipe"))
 bind(mainMod .. " + W", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/wallpaper.sh"))
 bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/gamemode.sh"))
-bind(mainMod .. " + SHIFT + SPACE", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
+bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/theme.sh toggle"))
+bind(mainMod .. " + SHIFT + SPACE", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/kb-layout.sh"))
 
 for i, mode in ipairs({ "toggle", "warm", "warmer", "cool", "off" }) do
     bind(mainMod .. " + SHIFT + F" .. (7 + i), hl.dsp.exec_cmd(home .. "/dotfiles/config/hypr/scripts/eyecare.sh " .. mode))

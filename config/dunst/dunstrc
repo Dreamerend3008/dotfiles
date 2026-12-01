@@ -4,14 +4,14 @@
     geometry = "350x5-12+50"
     indicate_hidden = yes
     shrink = no
-    transparency = 15
+    transparency = 10
     notification_height = 0
     separator_height = 2
     padding = 12
     horizontal_padding = 12
     text_icon_padding = 12
     frame_width = 2
-    frame_color = "#cba6f7"
+    frame_color = "#d98a54"
     separator_color = frame
     sort = yes
     idle_threshold = 120
@@ -43,19 +43,19 @@
     mouse_right_click = close_all
 
 [urgency_low]
-    background = "#1e1e2e"
-    foreground = "#cdd6f4"
-    frame_color = "#89b4fa"
+    background = "#211d22"
+    foreground = "#f4efe9"
+    frame_color = "#c8a27a"
     timeout = 5
 
 [urgency_normal]
-    background = "#1e1e2e"
-    foreground = "#cdd6f4"
-    frame_color = "#cba6f7"
+    background = "#19161a"
+    foreground = "#f4efe9"
+    frame_color = "#d98a54"
     timeout = 10
 
 [urgency_critical]
-    background = "#1e1e2e"
-    foreground = "#cdd6f4"
-    frame_color = "#f38ba8"
+    background = "#19161a"
+    foreground = "#fff1e6"
+    frame_color = "#d08770"
     timeout = 0

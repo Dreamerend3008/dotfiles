@@ -1,11 +1,48 @@
+local function current_theme()
+    local home = os.getenv("HOME") or ""
+    local cache = os.getenv("XDG_CACHE_HOME") or (home .. "/.cache")
+    local f = io.open(cache .. "/hyprland/theme", "r")
+    if not f then
+        return "dark"
+    end
+    local mode = (f:read("*l") or ""):gsub("%s+", "")
+    f:close()
+    return mode == "light" and "light" or "dark"
+end
+
+local palettes = {
+    dark = {
+        active_border = { "rgba(d98a54ff)", "rgba(ddb892ff)" },
+        inactive_border = "rgba(342e35aa)",
+        shadow = "rgba(141216ee)",
+        shadow_inactive = "rgba(14121688)",
+        group_active = "rgba(d98a54ff)",
+        group_inactive = "rgba(342e35aa)",
+        group_locked_active = "rgba(ebcb8bff)",
+        group_text = "rgb(244, 239, 233)",
+    },
+    light = {
+        active_border = { "rgba(9c6f4fff)", "rgba(b07a56ff)" },
+        inactive_border = "rgba(d8c5b4cc)",
+        shadow = "rgba(62473744)",
+        shadow_inactive = "rgba(62473722)",
+        group_active = "rgba(9c6f4fff)",
+        group_inactive = "rgba(d8c5b4cc)",
+        group_locked_active = "rgba(b5893fff)",
+        group_text = "rgb(62, 47, 37)",
+    },
+}
+
+local p = palettes[current_theme()]
+
 hl.config({
     general = {
         gaps_in = 4,
         gaps_out = 12,
         border_size = 2,
         col = {
-            active_border = { colors = { "rgba(cba6f7ff)", "rgba(b4befeff)" }, angle = 45 },
-            inactive_border = "rgba(313244aa)",
+            active_border = { colors = p.active_border, angle = 45 },
+            inactive_border = p.inactive_border,
         },
         resize_on_border = true,
         extend_border_grab_area = 15,
@@ -38,8 +75,8 @@ hl.config({
             enabled = true,
             range = 20,
             render_power = 3,
-            color = "rgba(11111bee)",
-            color_inactive = "rgba(11111b88)",
+            color = p.shadow,
+            color_inactive = p.shadow_inactive,
             offset = { 0, 2 },
             scale = 1.0,
         },
@@ -59,10 +96,10 @@ hl.config({
         insert_after_current = true,
         focus_removed_window = true,
         col = {
-            border_active = "rgba(cba6f7ff)",
-            border_inactive = "rgba(313244aa)",
-            border_locked_active = "rgba(f9e2afff)",
-            border_locked_inactive = "rgba(313244aa)",
+            border_active = p.group_active,
+            border_inactive = p.group_inactive,
+            border_locked_active = p.group_locked_active,
+            border_locked_inactive = p.group_inactive,
         },
         groupbar = {
             enabled = true,
@@ -70,12 +107,12 @@ hl.config({
             font_size = 10,
             render_titles = true,
             scrolling = true,
-            text_color = "rgb(205, 214, 244)",
+            text_color = p.group_text,
             col = {
-                active = "rgba(cba6f7ff)",
-                inactive = "rgba(313244aa)",
-                locked_active = "rgba(f9e2afff)",
-                locked_inactive = "rgba(313244aa)",
+                active = p.group_active,
+                inactive = p.group_inactive,
+                locked_active = p.group_locked_active,
+                locked_inactive = p.group_inactive,
             },
         },
     },

@@ -1,0 +1,23 @@
+# Bearded Coffee Cream (Light)
+palette = 0=#3e2f25
+palette = 1=#b85c38
+palette = 2=#5c8a5e
+palette = 3=#b5893f
+palette = 4=#5d7fa3
+palette = 5=#8b6f98
+palette = 6=#9c6f4f
+palette = 7=#e6d8cb
+palette = 8=#7f6757
+palette = 9=#cc6d47
+palette = 10=#6d9d6f
+palette = 11=#c99a4c
+palette = 12=#6d91b5
+palette = 13=#9e81ab
+palette = 14=#b07a56
+palette = 15=#fffaf4
+background = #f6efe7
+foreground = #3e2f25
+cursor-color = #9c6f4f
+cursor-text = #fffaf4
+selection-background = #d8c5b4
+selection-foreground = #3e2f25

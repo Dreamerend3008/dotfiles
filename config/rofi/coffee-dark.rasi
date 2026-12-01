@@ -1,0 +1,80 @@
+* {
+    bg-col:       #19161a;
+    bg-col-light: #211d22;
+    border-col:   #d98a54;
+    selected-col: #2a252b;
+    accent:       #ddb892;
+    fg-col:       #f4efe9;
+    fg-col2:      #d08770;
+    grey:         #8b7c70;
+
+    width: 600;
+}
+
+window {
+    padding: 20px;
+    background-color: rgba(25, 22, 26, 0.90);
+    border: 2px solid;
+    border-color: @border-col;
+    border-radius: 12px;
+}
+
+mainbox {
+    background-color: transparent;
+}
+
+inputbar {
+    children: [prompt,entry];
+    background-color: @bg-col-light;
+    border-radius: 8px;
+    padding: 2px;
+}
+
+prompt {
+    background-color: @border-col;
+    padding: 6px 10px;
+    text-color: @bg-col;
+    border-radius: 8px;
+    margin: 10px 0px 10px 10px;
+}
+
+entry {
+    padding: 6px;
+    margin: 10px;
+    text-color: @fg-col;
+    background-color: @bg-col-light;
+}
+
+listview {
+    border: 0px 0px 0px;
+    padding: 6px 0px 0px;
+    margin: 10px 0px 0px 0px;
+    columns: 1;
+    lines: 7;
+    background-color: transparent;
+}
+
+element {
+    padding: 8px;
+    background-color: transparent;
+    text-color: @fg-col;
+    border-radius: 8px;
+}
+
+element-icon {
+    size: 24px;
+    background-color: inherit;
+}
+
+element-text {
+    background-color: inherit;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+element selected {
+    background-color: @selected-col;
+    text-color: @accent;
+    border: 1px solid;
+    border-color: @border-col;
+}

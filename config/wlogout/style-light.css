@@ -1,0 +1,65 @@
+/* Wlogout — Coffee Cream (Light) */
+
+window {
+    font-family: "Fira Sans", "Inter", sans-serif;
+    font-size: 14px;
+    color: #3e2f25;
+    background-color: rgba(246, 239, 231, 0.90);
+}
+
+button {
+    background-color: #efe5db;
+    color: #3e2f25;
+    border: 2px solid #d8c5b4;
+    border-radius: 12px;
+    margin: 12px;
+    padding: 0;
+    outline: none;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+    box-shadow: 0 4px 12px rgba(62, 47, 37, 0.12);
+    transition: all 0.25s ease-in-out;
+}
+
+button:hover,
+button:focus {
+    background-color: #e6d8cb;
+    outline: none;
+}
+
+#lock:hover {
+    background-color: rgba(156, 111, 79, 0.16);
+    border-color: #9c6f4f;
+    color: #9c6f4f;
+}
+
+#logout:hover {
+    background-color: rgba(176, 122, 86, 0.16);
+    border-color: #b07a56;
+    color: #b07a56;
+}
+
+#suspend:hover {
+    background-color: rgba(93, 127, 163, 0.16);
+    border-color: #5d7fa3;
+    color: #5d7fa3;
+}
+
+#reboot:hover {
+    background-color: rgba(92, 138, 94, 0.16);
+    border-color: #5c8a5e;
+    color: #5c8a5e;
+}
+
+#shutdown:hover {
+    background-color: rgba(184, 92, 56, 0.16);
+    border-color: #b85c38;
+    color: #b85c38;
+}
+
+#hibernate:hover {
+    background-color: rgba(139, 111, 152, 0.16);
+    border-color: #8b6f98;
+    color: #8b6f98;
+}

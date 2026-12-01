@@ -13,9 +13,8 @@ background-opacity = 0.9
 window-padding-x = 10
 window-padding-y = 10
 
-# Theme
-theme = Catppuccin Mocha
-#,light:Catppuccin Latte 
+# Theme (auto-switches with gsettings color-scheme)
+theme = dark:coffee-dark,light:coffee-light
 
 # keybindings
 keybind = performable:ctrl+h=goto_split:left

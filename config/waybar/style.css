@@ -1,34 +1,4 @@
-/* Catppuccin Mocha Colors */
-@define-color base   #1e1e2e;
-@define-color mantle #181825;
-@define-color crust  #11111b;
-
-@define-color text     #cdd6f4;
-@define-color subtext0 #a6adc8;
-@define-color subtext1 #bac2de;
-
-@define-color surface0 #313244;
-@define-color surface1 #45475a;
-@define-color surface2 #585b70;
-
-@define-color overlay0 #6c7086;
-@define-color overlay1 #7f849c;
-@define-color overlay2 #9399b2;
-
-@define-color blue      #89b4fa;
-@define-color lavender  #b4befe;
-@define-color sapphire  #74c7ec;
-@define-color sky       #89dceb;
-@define-color teal      #94e2d5;
-@define-color green     #a6e3a1;
-@define-color yellow    #f9e2af;
-@define-color peach     #fab387;
-@define-color maroon    #eba0ac;
-@define-color red       #f38ba8;
-@define-color mauve     #cba6f7;
-@define-color pink      #f5c2e7;
-@define-color flamingo  #f2cdcd;
-@define-color rosewater #f5e0dc;
+/* Shared Waybar layout — colors supplied by style-{dark,light}.css */
 
 * {
     font-family: "Fira Sans", "MesloLGS Nerd Font", sans-serif;
@@ -42,11 +12,10 @@ window#waybar {
     color: @text;
 }
 
-/* Modules pill shape */
 .modules-left, .modules-center, .modules-right {
-    background-color: rgba(30, 30, 46, 0.85); /* base with opacity */
+    background-color: @pill_bg;
     border-radius: 12px;
-    border: 1px solid @surface0;
+    border: 1px solid @border;
 }
 
 .modules-left {
@@ -70,7 +39,7 @@ window#waybar {
     color: @subtext0;
     border-radius: 8px;
     margin: 4px 2px;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
 }
 
 #workspaces button:hover {
@@ -79,7 +48,7 @@ window#waybar {
 }
 
 #workspaces button.active {
-    color: @mauve;
+    color: @accent;
     background-color: @surface1;
 }
 
@@ -98,7 +67,7 @@ window#waybar {
 /* Clock */
 #clock {
     padding: 0 8px;
-    color: @lavender;
+    color: @caramel;
     font-weight: bold;
 }
 
@@ -106,6 +75,19 @@ window#waybar {
 #tray {
     padding: 0 8px;
     margin: 4px 0;
+}
+
+/* Keyboard Language */
+#language {
+    padding: 0 10px;
+    color: @coffee;
+    font-weight: bold;
+    margin: 4px 2px;
+    border-radius: 8px;
+}
+
+#language:hover {
+    background-color: @surface0;
 }
 
 /* Audio */
@@ -164,15 +146,8 @@ window#waybar {
     background-color: @surface0;
 }
 
-/* Animations */
 @keyframes pulse {
-    0% {
-        background-color: rgba(243, 139, 168, 0.2); /* red */
-    }
-    50% {
-        background-color: rgba(243, 139, 168, 0.4);
-    }
-    100% {
-        background-color: rgba(243, 139, 168, 0.2);
-    }
+    0% { background-color: @red_glow; }
+    50% { background-color: @red_glow2; }
+    100% { background-color: @red_glow; }
 }

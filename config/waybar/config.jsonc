@@ -17,6 +17,7 @@
     ],
     "modules-right": [
         "tray",
+        "hyprland/language",
         "pulseaudio",
         "network",
         "battery",
@@ -55,6 +56,13 @@
     "tray": {
         "icon-size": 18,
         "spacing": 10
+    },
+
+    "hyprland/language": {
+        "format": "  {}",
+        "format-en": "US",
+        "format-es": "ES",
+        "on-click": "~/.config/hypr/scripts/kb-layout.sh"
     },
 
     "pulseaudio": {
