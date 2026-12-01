@@ -1,22 +1,22 @@
-/* Bearded Coffee Cream (Light) */
-@define-color base      #f6efe7;
-@define-color pill_bg   rgba(246, 239, 231, 0.92);
-@define-color surface0  #e6d8cb;
-@define-color surface1  #d8c5b4;
-@define-color border    #d8c5b4;
+/* Soft Coffee Cream (Light) — muted latte, high-contrast espresso text */
+@define-color base      #e4dad0;
+@define-color pill_bg   rgba(228, 218, 208, 0.92);
+@define-color surface0  #d6c8ba;
+@define-color surface1  #c8b8a7;
+@define-color border    #b8a694;
 
-@define-color text      #3e2f25;
-@define-color subtext0  #a18979;
-@define-color subtext1  #7f6757;
+@define-color text      #2b211a;
+@define-color subtext0  #6b5a4e;
+@define-color subtext1  #4d3d32;
 
-@define-color accent    #9c6f4f;
-@define-color caramel   #b07a56;
-@define-color coffee    #9c6f4f;
-@define-color blue      #5d7fa3;
-@define-color teal      #5c8a5e;
-@define-color green     #5c8a5e;
-@define-color yellow    #b5893f;
-@define-color peach     #b07a56;
-@define-color red       #b85c38;
-@define-color red_glow  rgba(184, 92, 56, 0.20);
-@define-color red_glow2 rgba(184, 92, 56, 0.40);
+@define-color accent    #8c522c;
+@define-color caramel   #7a4624;
+@define-color coffee    #6e4a31;
+@define-color blue      #2f577a;
+@define-color teal      #38663a;
+@define-color green     #38663a;
+@define-color yellow    #8a5f14;
+@define-color peach     #9e633b;
+@define-color red       #9e3b24;
+@define-color red_glow  rgba(158, 59, 36, 0.20);
+@define-color red_glow2 rgba(158, 59, 36, 0.38);

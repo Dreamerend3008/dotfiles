@@ -41,9 +41,24 @@ apply_theme() {
     if [[ "${mode}" == "light" ]]; then
         gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
         gsettings set org.gnome.desktop.interface gtk-theme 'Breeze'
+        pi_theme="bearded-coffee-light"
     else
         gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
         gsettings set org.gnome.desktop.interface gtk-theme 'Breeze-Dark'
+        pi_theme="bearded-coffee-night"
+    fi
+
+    # Pi (settings.json is an out-of-store symlink)
+    local pi_settings="${HOME}/.pi/agent/settings.json"
+    if [[ -f "${pi_settings}" ]] && command -v jq >/dev/null 2>&1; then
+        local pi_target tmp
+        pi_target="$(realpath "${pi_settings}")"
+        tmp="$(mktemp "${pi_target}.XXXXXX")"
+        if jq --arg t "${pi_theme}" '.theme = $t' "${pi_target}" > "${tmp}"; then
+            mv "${tmp}" "${pi_target}"
+        else
+            rm -f "${tmp}"
+        fi
     fi
 
     # Waybar

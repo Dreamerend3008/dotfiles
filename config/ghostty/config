@@ -15,6 +15,7 @@ window-padding-y = 10
 
 # Theme (auto-switches with gsettings color-scheme)
 theme = dark:coffee-dark,light:coffee-light
+minimum-contrast = 3
 
 # keybindings
 keybind = performable:ctrl+h=goto_split:left

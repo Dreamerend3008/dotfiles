@@ -1,19 +1,19 @@
 * {
-    bg-col:       #f6efe7;
-    bg-col-light: #efe5db;
-    border-col:   #9c6f4f;
-    selected-col: #e6d8cb;
-    accent:       #b07a56;
-    fg-col:       #3e2f25;
-    fg-col2:      #b85c38;
-    grey:         #7f6757;
+    bg-col:       #e4dad0;
+    bg-col-light: #d9cdc0;
+    border-col:   #8c522c;
+    selected-col: #cdbfb0;
+    accent:       #7a4624;
+    fg-col:       #2b211a;
+    fg-col2:      #9e3b24;
+    grey:         #6b5a4e;
 
     width: 600;
 }
 
 window {
     padding: 20px;
-    background-color: rgba(246, 239, 231, 0.94);
+    background-color: rgba(228, 218, 208, 0.94);
     border: 2px solid;
     border-color: @border-col;
     border-radius: 12px;
@@ -33,7 +33,7 @@ inputbar {
 prompt {
     background-color: @border-col;
     padding: 6px 10px;
-    text-color: #fffaf4;
+    text-color: #f4ece4;
     border-radius: 8px;
     margin: 10px 0px 10px 10px;
 }
@@ -74,7 +74,7 @@ element-text {
 
 element selected {
     background-color: @selected-col;
-    text-color: @border-col;
+    text-color: @accent;
     border: 1px solid;
-    border-color: @accent;
+    border-color: @border-col;
 }

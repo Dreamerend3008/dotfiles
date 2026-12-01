@@ -22,14 +22,14 @@ local palettes = {
         group_text = "rgb(244, 239, 233)",
     },
     light = {
-        active_border = { "rgba(9c6f4fff)", "rgba(b07a56ff)" },
-        inactive_border = "rgba(d8c5b4cc)",
-        shadow = "rgba(62473744)",
-        shadow_inactive = "rgba(62473722)",
-        group_active = "rgba(9c6f4fff)",
-        group_inactive = "rgba(d8c5b4cc)",
-        group_locked_active = "rgba(b5893fff)",
-        group_text = "rgb(62, 47, 37)",
+        active_border = { "rgba(8c522cff)", "rgba(9e633bff)" },
+        inactive_border = "rgba(b8a694cc)",
+        shadow = "rgba(2b211a44)",
+        shadow_inactive = "rgba(2b211a22)",
+        group_active = "rgba(8c522cff)",
+        group_inactive = "rgba(b8a694cc)",
+        group_locked_active = "rgba(8a5f14ff)",
+        group_text = "rgb(43, 33, 26)",
     },
 }
 

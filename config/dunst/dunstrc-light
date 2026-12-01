@@ -11,7 +11,7 @@
     horizontal_padding = 12
     text_icon_padding = 12
     frame_width = 2
-    frame_color = "#9c6f4f"
+    frame_color = "#8c522c"
     separator_color = frame
     sort = yes
     idle_threshold = 120
@@ -43,19 +43,19 @@
     mouse_right_click = close_all
 
 [urgency_low]
-    background = "#efe5db"
-    foreground = "#3e2f25"
-    frame_color = "#b07a56"
+    background = "#d9cdc0"
+    foreground = "#2b211a"
+    frame_color = "#855a3c"
     timeout = 5
 
 [urgency_normal]
-    background = "#f6efe7"
-    foreground = "#3e2f25"
-    frame_color = "#9c6f4f"
+    background = "#e4dad0"
+    foreground = "#2b211a"
+    frame_color = "#8c522c"
     timeout = 10
 
 [urgency_critical]
-    background = "#fffaf4"
-    foreground = "#3e2f25"
-    frame_color = "#b85c38"
+    background = "#e4dad0"
+    foreground = "#2b211a"
+    frame_color = "#9e3b24"
     timeout = 0
