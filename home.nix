@@ -179,7 +179,8 @@
         onChange = "command -v doom >/dev/null && doom sync || true";
     };
 
-    # Hyprland
+    # Hyprland (recursive includes Lua modules/scripts; machine-local state lives
+    # separately in ~/.config/hyprland-session.json and must not be linked).
     xdg.configFile."hypr" = { 
         source = ./config/hypr; 
         recursive = true; 

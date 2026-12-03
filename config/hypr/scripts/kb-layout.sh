@@ -12,6 +12,7 @@ layout_label() {
     case "$1" in
         us) echo "us — English (US)" ;;
         es) echo "es — Spanish" ;;
+        latam) echo "latam — Spanish (Latin American)" ;;
         *)  echo "$1" ;;
     esac
 }
@@ -24,7 +25,7 @@ find_active_index() {
     for i in "${!codes[@]}"; do
         case "${codes[$i]}:${active_keymap}" in
             us:*English*|us:*US*) echo "${i}"; return ;;
-            es:*Spanish*)         echo "${i}"; return ;;
+            es:*Spanish*|latam:*Spanish*) echo "${i}"; return ;;
         esac
     done
     echo 0
@@ -50,6 +51,8 @@ format_menu() {
 if [[ "${1:-}" == "--self-test" ]]; then
     [[ "$(find_active_index "English (US)" us es)" == "0" ]]
     [[ "$(find_active_index "Spanish" us es)" == "1" ]]
+    [[ "$(find_active_index "Spanish (Latin American)" latam us)" == "0" ]]
+    [[ "$(find_active_index "English (US)" latam us)" == "1" ]]
     menu_out="$(format_menu 1 "#d98a54" "#8b7c70" us es)"
     [[ "${menu_out}" == *"▸ es — Spanish"* ]]
     [[ "${menu_out}" == *"  us — English (US)"* ]]

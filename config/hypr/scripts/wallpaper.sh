@@ -11,10 +11,12 @@ set -euo pipefail
 
 # --- Configuration ----------------------------------------------------------
 WALLPAPER_DIR="${HOME}/dotfiles/utils/wallpapers"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "${SCRIPT_DIR}/session.sh"
 
 # --- Determine wallpaper path -----------------------------------------------
-if [[ $# -ge 1 && -f "$1" ]]; then
-    # Use the specified wallpaper
+if [[ $# -ge 1 ]]; then
+    [[ -f "$1" ]] || { notify-send -u critical "Wallpaper" "File not found: $1"; exit 1; }
     WALLPAPER="$(realpath "$1")"
 else
     # Pick the next wallpaper from the wallpaper directory in alphabetical order
@@ -33,17 +35,9 @@ else
         exit 1
     fi
 
-    STATE_DIR="${XDG_CACHE_HOME:-${HOME}/.cache}/hyprland"
-    STATE_FILE="${STATE_DIR}/wallpaper.index"
-    mkdir -p "${STATE_DIR}"
-
-    LAST_INDEX=-1
-    if [[ -f "${STATE_FILE}" ]]; then
-        read -r LAST_INDEX < "${STATE_FILE}" || LAST_INDEX=-1
-    fi
-
+    LAST_INDEX="$(session_get wallpaper_index)"
+    [[ "${LAST_INDEX}" =~ ^-?[0-9]+$ ]] || LAST_INDEX=-1
     NEXT_INDEX=$(( (LAST_INDEX + 1) % ${#WALLPAPERS[@]} ))
-    printf '%s\n' "${NEXT_INDEX}" > "${STATE_FILE}"
     WALLPAPER="${WALLPAPERS[${NEXT_INDEX}]}"
 fi
 
@@ -70,6 +64,10 @@ elif command -v swww > /dev/null 2>&1; then
 else
     notify-send -u critical "Wallpaper" "Neither hyprpaper nor swww found"
     exit 1
+fi
+
+if [[ -n "${NEXT_INDEX:-}" ]]; then
+    session_set wallpaper_index "${NEXT_INDEX}"
 fi
 
 # --- Send notification -------------------------------------------------------

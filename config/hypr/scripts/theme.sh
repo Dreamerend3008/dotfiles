@@ -4,21 +4,16 @@
 
 set -euo pipefail
 
-STATE_DIR="${XDG_CACHE_HOME:-${HOME}/.cache}/hyprland"
-STATE_FILE="${STATE_DIR}/theme"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "${SCRIPT_DIR}/session.sh"
 NOTIFY_ID=2596
 
 get_mode() {
-    local mode="dark"
-    if [[ -f "${STATE_FILE}" ]]; then
-        read -r mode < "${STATE_FILE}" || mode="dark"
-    fi
-    [[ "${mode}" == "light" ]] && echo "light" || echo "dark"
+    session_get theme
 }
 
 set_mode() {
-    mkdir -p "${STATE_DIR}"
-    printf '%s\n' "$1" > "${STATE_FILE}"
+    session_set theme "$1"
 }
 
 dunst_conf() {

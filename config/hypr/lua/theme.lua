@@ -1,14 +1,4 @@
-local function current_theme()
-    local home = os.getenv("HOME") or ""
-    local cache = os.getenv("XDG_CACHE_HOME") or (home .. "/.cache")
-    local f = io.open(cache .. "/hyprland/theme", "r")
-    if not f then
-        return "dark"
-    end
-    local mode = (f:read("*l") or ""):gsub("%s+", "")
-    f:close()
-    return mode == "light" and "light" or "dark"
-end
+local session = require("lua/session")
 
 local palettes = {
     dark = {
@@ -33,7 +23,7 @@ local palettes = {
     },
 }
 
-local p = palettes[current_theme()]
+local p = palettes[session.theme]
 
 hl.config({
     general = {
@@ -160,7 +150,7 @@ hl.animation({ leaf = "fadeOut", enabled = true, speed = 4, bezier = "easeOutExp
 hl.animation({ leaf = "fadeSwitch", enabled = true, speed = 6, bezier = "easeOutExpo" })
 hl.animation({ leaf = "fadeDim", enabled = true, speed = 6, bezier = "easeOutExpo" })
 hl.animation({ leaf = "border", enabled = true, speed = 10, bezier = "easeOutExpo" })
-hl.animation({ leaf = "borderangle", enabled = true, speed = 100, bezier = "linear", style = "loop" })
+hl.animation({ leaf = "borderangle", enabled = false, speed = 100, bezier = "linear" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "easeOutExpo", style = "slide" })
 hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 5, bezier = "easeOutBack", style = "slidevert" })
 hl.animation({ leaf = "layers", enabled = true, speed = 4, bezier = "easeOutQuint", style = "fade" })

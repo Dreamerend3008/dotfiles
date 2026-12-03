@@ -13,10 +13,6 @@ TIMESTAMP=$(date '+%Y-%m-%d_%H-%M-%S')
 FILENAME="screenshot_${TIMESTAMP}.png"
 FILEPATH="${SCREENSHOT_DIR}/${FILENAME}"
 
-# Resolve this script reliably even when launched through a symlinked Nix store
-# path or via a different shell context.
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-
 # --- Ensure screenshot directory exists -------------------------------------
 mkdir -p "${SCREENSHOT_DIR}"
 
@@ -24,14 +20,18 @@ mkdir -p "${SCREENSHOT_DIR}"
 case "${1:-area}" in
     area)
         # Interactive area selection via slurp
-        grim -g "$(slurp)" "${FILEPATH}"
+        GEOMETRY="$(slurp)" || exit 0
+        [[ -n "${GEOMETRY}" ]] || exit 0
+        grim -g "${GEOMETRY}" "${FILEPATH}"
         ;;
     window)
         # Capture the currently focused window using its geometry
         # Query Hyprland for active window position and size
-        GEOMETRY=$(hyprctl activewindow -j | jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')
-
-        if [[ -z "${GEOMETRY}" || "${GEOMETRY}" == "null" ]]; then
+        if ! GEOMETRY=$(hyprctl activewindow -j | jq -er '
+            select((.at | type) == "array" and (.size | type) == "array")
+            | select((.at | length) == 2 and (.size | length) == 2)
+            | select(all(.at[]; type == "number") and all(.size[]; type == "number" and . > 0))
+            | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"'); then
             notify-send -u critical "Screenshot" "No active window found"
             exit 1
         fi

@@ -1,7 +1,10 @@
+local session = require("lua/session")
+
 hl.config({
     input = {
-        kb_layout = "us,es",
-        kb_options = "compose:ralt,caps:escape",
+        kb_layout = session.keyboard_layout,
+        kb_model = session.keyboard_model,
+        kb_options = "caps:escape,lv3:ralt_switch", -- Explicit AltGr across both layout groups.
         numlock_by_default = true,
         repeat_rate = 50,
         repeat_delay = 300,
