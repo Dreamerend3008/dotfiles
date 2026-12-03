@@ -14,16 +14,16 @@
   "enabledModels": [
     "azure-foundry/gpt-5.6-sol",
     "azure-foundry/gpt-5.6-terra",
-    "azure-foundry/gpt-5.6-luna",
+    "azure-foundry/gpt-5.6-luna"
   ],
   "lastChangelogVersion": "1.8.0",
   "packages": [
     "npm:pi-web-access",
     "npm:context-mode",
-    "git:github.com/DietrichGebert/ponytail@6da37bfa7d0282522c7785759f4d2f1544015354",
+    "git:github.com/DietrichGebert/ponytail@6da37bfa7d0282522c7785759f4d2f1544015354"
   ],
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
   },
   "hideThinkingBlock": true
 }
