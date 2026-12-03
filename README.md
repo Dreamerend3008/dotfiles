@@ -266,12 +266,32 @@ Defined in `home.nix`:
 
 Other important Hypr files:
 - `hypridle.conf` — idle behavior
-- `hyprlock.conf` — lock screen UI
+- `hyprlock.conf` / `hyprlock-light.conf` — dark / light lock screen UI
 - `hyprpaper.conf` — wallpaper manager
 - `scripts/` — helper scripts used by binds and autostart
 - `shaders/` — eyecare color filters
 
 For keybinds, see `cheatSheet.md`.
+
+#### Optional Hyprlock fingerprint unlock
+
+Fingerprint authentication is **disabled by default** in both lock screen themes. Password authentication remains enabled; no fingerprint reader or `fprintd` is required unless you opt in.
+
+To enable it on Arch / CachyOS with a supported fingerprint reader:
+
+```bash
+sudo pacman -S fprintd
+fprintd-enroll
+fprintd-verify
+```
+
+After verification succeeds, set `auth.fingerprint.enabled = true` in **both** `config/hypr/hyprlock.conf` and `config/hypr/hyprlock-light.conf` (the `enabled` line inside the nested `auth { fingerprint { ... } }` block), then apply:
+
+```bash
+home-manager switch --flake ~/dotfiles
+```
+
+Hyprlock uses `fprintd` directly alongside password authentication, so no PAM edits are needed for this feature. Keep password unlock available and test both methods before relying on fingerprint unlock. To disable it, set both `enabled` lines back to `false` and reapply. The messages and `retry_delay` (milliseconds) can be adjusted in the same blocks.
 
 ### Neovim
 
