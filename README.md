@@ -250,32 +250,73 @@ Defined in `home.nix`:
 
 ### Hyprland structure
 
-`config/hypr/hyprland.conf` is the top-level dispatcher. It sources the modular files:
+`config/hypr/hyprland.lua` is the top-level dispatcher. It loads modules under `config/hypr/lua/`:
 
-- `monitors.conf` — monitor layout
-- `programs.conf` — terminal, browser, launcher, file manager
-- `input.conf` — keyboard / mouse / touchpad
-- `gestures.conf` — touchpad gestures
-- `cursor.conf` — cursor settings
-- `theme.conf` — gaps, borders, colors, rounding, blur
-- `environment.conf` — environment variables
-- `windowrules.conf` — per-app rules
-- `keybindings.conf` — most shortcuts
-- `autostart.conf` — bars, notifications, portal, tray, clipboard, wallpaper
-- `debug.conf` — performance / debug tweaks
+- `monitors.lua` — monitor layout
+- `programs.lua` — terminal, browser, launcher, file manager
+- `input.lua` — keyboard / mouse / touchpad
+- `gestures.lua` — touchpad gestures
+- `cursor.lua` — cursor settings
+- `theme.lua` — gaps, borders, rounding, blur; loads generated palette colours
+- `environment.lua` — environment variables
+- `windowrules.lua` — per-app rules
+- `keybindings.lua` — most shortcuts
+- `autostart.lua` — bars, notifications, tray, clipboard, wallpaper
+- `debug.lua` — performance / debug tweaks
+- `session.lua` — machine-local preferences
 
 Other important Hypr files:
 - `hypridle.conf` — idle behavior
-- `hyprlock.conf` / `hyprlock-light.conf` — dark / light lock screen UI
+- `hyprlock.conf.in` — shared lock-screen template for all themes
 - `hyprpaper.conf` — wallpaper manager
 - `scripts/` — helper scripts used by binds and autostart
 - `shaders/` — eyecare color filters
 
 For keybinds, see `cheatSheet.md`.
 
+### Shared desktop themes
+
+`config/themes/coffee.json` is the source of truth for Coffee's dark/light colours,
+16 ANSI colours, external theme names, and small per-app contrast/appearance overrides.
+`themes.nix` generates native configs for Hyprland, Waybar, Rofi, Dunst, Wlogout,
+Hyprlock, Ghostty and Pi. Neovim reads the generated palette directly; layouts and
+highlight mappings remain in the app configs, separate from the palette.
+
+The selected `theme_family` and light/dark `theme` live in
+`~/.config/hyprland-session.json`, not in the repo. Older state files default to
+Coffee. `~/.config/desktop-themes/<family>/<mode>/` is Home Manager-owned;
+`~/.config/desktop-theme` is a runtime symlink to the selected variant. Never edit
+generated files or replace their Nix-store targets.
+
+```bash
+~/.config/hypr/scripts/theme.sh list
+~/.config/hypr/scripts/theme.sh select coffee light
+~/.config/hypr/scripts/theme.sh toggle          # or Super + Shift + T
+~/.config/hypr/scripts/theme.sh family
+~/.config/hypr/scripts/theme.sh get             # current light/dark mode
+```
+
+To add a family, copy `config/themes/coffee.json` to a lowercase name such as
+`config/themes/nord.json`. Change both palettes, ANSI colours and installed
+GTK/VS Code/icon theme names. Remove `integrations.pi` from both variants to get
+automatically named `desktop-nord-dark` / `desktop-nord-light` Pi themes, or supply
+unique custom names. Overrides are optional but preserve Coffee's current contrast
+choices; review them when changing a palette. Colour values must be `#rrggbb`.
+
+Apply once with `home-manager switch --flake path:$HOME/dotfiles` (the `path:` form
+includes new, untracked palette/template files), then run `theme.sh select nord`.
+Switching between prepared families or modes needs no rebuild. Colour edits need
+another Home Manager apply. Ghostty uses its native light/dark selection and Linux
+SIGUSR2 config reload (requires Ghostty 1.2+); Neovim reloads through SIGUSR1.
+GTK/VS Code select installed themes rather than generating full toolkit themes;
+Qt remains under qt6ct. Kitty, Doom, tmux and the standalone Pi neon theme are unchanged.
+
+Run `python3 tests/hypr-session.py` to check generation, a second family, selection,
+Neovim sync and existing session behaviour without changing the live desktop.
+
 #### Optional Hyprlock fingerprint unlock
 
-Both lock screen themes enable password authentication and Hyprlock's native fingerprint support **in parallel**: either method can unlock, without requiring the other. The same configs work on computers without a fingerprint reader or `fprintd`; the unavailable fingerprint backend leaves password unlock available.
+All generated lock screen themes enable password authentication and Hyprlock's native fingerprint support **in parallel**: either method can unlock, without requiring the other. The same configs work on computers without a fingerprint reader or `fprintd`; the unavailable fingerprint backend leaves password unlock available.
 
 Fingerprint hardware and enrollment are optional. On Arch / CachyOS with a supported reader:
 
@@ -287,7 +328,7 @@ fprintd-verify
 
 Hyprlock talks to `fprintd` directly. Do **not** add `pam_fprintd.so` to `/etc/pam.d/hyprlock` for this feature: it makes the password authentication path attempt fingerprint authentication too. Keep the distribution's password PAM configuration. If you previously added a fingerprint line, back up the file and remove only that line with `sudoedit /etc/pam.d/hyprlock`.
 
-Apply config changes with `home-manager switch --flake ~/dotfiles`, then test password and fingerprint unlock separately. To turn off fingerprint attempts entirely, set `enabled = false` inside the `auth { fingerprint { ... } }` block in both `config/hypr/hyprlock.conf` and `config/hypr/hyprlock-light.conf`; leave `pam.enabled = true`. Messages and `retry_delay` (milliseconds) can be adjusted in the fingerprint blocks.
+Apply config changes with `home-manager switch --flake ~/dotfiles`, then test password and fingerprint unlock separately. To turn off fingerprint attempts entirely, set `enabled = false` inside the `auth { fingerprint { ... } }` block in `config/hypr/hyprlock.conf.in`; leave `pam.enabled = true`. Messages and `retry_delay` (milliseconds) can be adjusted in the fingerprint blocks.
 
 #### Boot login versus lock screen
 

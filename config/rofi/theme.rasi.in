@@ -1,19 +1,23 @@
+configuration {
+    icon-theme: "@icons@";
+}
+
 * {
-    bg-col:       #19161a;
-    bg-col-light: #211d22;
-    border-col:   #d98a54;
-    selected-col: #2a252b;
-    accent:       #ddb892;
-    fg-col:       #f4efe9;
-    fg-col2:      #d08770;
-    grey:         #8b7c70;
+    bg-col:       @bg@;
+    bg-col-light: @bg1@;
+    border-col:   @accent@;
+    selected-col: @bg2@;
+    accent:       @caramel@;
+    fg-col:       @fg_ui@;
+    fg-col2:      @red@;
+    grey:         @dim@;
 
     width: 600;
 }
 
 window {
     padding: 20px;
-    background-color: rgba(25, 22, 26, 0.90);
+    background-color: rgba(@bg_rgb@, @window_opacity@);
     border: 2px solid;
     border-color: @border-col;
     border-radius: 12px;
@@ -33,7 +37,7 @@ inputbar {
 prompt {
     background-color: @border-col;
     padding: 6px 10px;
-    text-color: @bg-col;
+    text-color: @prompt_fg@;
     border-radius: 8px;
     margin: 10px 0px 10px 10px;
 }

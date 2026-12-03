@@ -1,26 +1,18 @@
--- Coffee colorscheme (dark: Bearded Coffee + Roasted Orange, light: Soft Coffee Cream)
+-- Shared desktop colorscheme; highlight mappings stay independent of the palette.
+local config_home = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
+local state_file = config_home .. "/hyprland-session.json"
+local state = vim.fn.filereadable(state_file) == 1
+  and vim.json.decode(table.concat(vim.fn.readfile(state_file), "\n")) or {}
+local family, mode = state.theme_family or "coffee", state.theme or "dark"
+assert(family:match("^[a-z][a-z0-9_-]*$") and (mode == "dark" or mode == "light"), "Invalid desktop theme")
+local palette_file = config_home .. "/desktop-themes/" .. family .. "/" .. mode .. "/palette.json"
+local p = vim.json.decode(table.concat(vim.fn.readfile(palette_file), "\n"))
+vim.o.background = mode
 vim.cmd("highlight clear")
 if vim.fn.exists("syntax_on") == 1 then
   vim.cmd("syntax reset")
 end
-vim.g.colors_name = "coffee"
-
-local palettes = {
-  dark = {
-    bg = "#19161a", bg1 = "#211d22", bg2 = "#2a252b", bg3 = "#342e35", sel = "#4a3a30",
-    fg = "#f4efe9", fg_muted = "#b7a89a", dim = "#8b7c70",
-    accent = "#d98a54", caramel = "#ddb892", coffee = "#c8a27a",
-    red = "#d08770", green = "#a3be8c", yellow = "#ebcb8b", blue = "#8fbcbb", purple = "#b48ead",
-  },
-  light = {
-    bg = "#e4dad0", bg1 = "#d9cdc0", bg2 = "#cdbfb0", bg3 = "#b8a694", sel = "#c7b6a3",
-    fg = "#1e1610", fg_muted = "#4d3d32", dim = "#6b5a4e",
-    accent = "#8c522c", caramel = "#7a4624", coffee = "#6e4a31",
-    red = "#9e3b24", green = "#38663a", yellow = "#8a5f14", blue = "#2f577a", purple = "#6e477d",
-  },
-}
-
-local p = palettes[vim.o.background == "light" and "light" or "dark"]
+vim.g.colors_name = "desktop"
 local hl = function(group, opts) vim.api.nvim_set_hl(0, group, opts) end
 
 -- Core UI

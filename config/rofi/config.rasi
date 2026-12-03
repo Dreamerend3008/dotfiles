@@ -1,7 +1,6 @@
 configuration {
     modi: "drun,run,window";
     show-icons: true;
-    icon-theme: "Papirus-Dark"; /* Change if using a different icon theme */
     font: "Fira Sans 12";
     drun-display-format: "{icon} {name}";
     display-drun: "   Apps ";
@@ -10,4 +9,4 @@ configuration {
     matching: "fuzzy";
 }
 
-@theme "coffee-dark"
+@theme "../desktop-theme/rofi.rasi"

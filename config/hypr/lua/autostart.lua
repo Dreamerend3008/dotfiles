@@ -4,7 +4,6 @@ hl.on("hyprland.start", function()
         "hyprctl setcursor Bibata-Modern-Ice 24",
         "gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice'",
         "gsettings set org.gnome.desktop.interface cursor-size 24",
-        "gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'",
         "gsettings set org.gnome.desktop.interface font-name 'Fira Sans 11'",
         os.getenv("HOME") .. "/.config/hypr/scripts/theme.sh apply",
         "hypridle",

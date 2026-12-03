@@ -13,8 +13,8 @@ background-opacity = 0.9
 window-padding-x = 10
 window-padding-y = 10
 
-# Theme (auto-switches with gsettings color-scheme)
-theme = dark:coffee-dark,light:coffee-light
+# Selected family supplies both modes; Ghostty follows the desktop color-scheme.
+config-file = ../desktop-theme/ghostty.conf
 minimum-contrast = 3
 
 # keybindings

@@ -1,0 +1,80 @@
+{
+  "dark": {
+    "colors": {
+      "bg": "#19161a",
+      "bg1": "#211d22",
+      "bg2": "#2a252b",
+      "bg3": "#342e35",
+      "sel": "#4a3a30",
+      "fg": "#f4efe9",
+      "fg_ui": "#f4efe9",
+      "fg_muted": "#b7a89a",
+      "dim": "#8b7c70",
+      "accent": "#d98a54",
+      "caramel": "#ddb892",
+      "coffee": "#c8a27a",
+      "cream": "#fff1e6",
+      "red": "#d08770",
+      "green": "#a3be8c",
+      "yellow": "#ebcb8b",
+      "blue": "#8fbcbb",
+      "purple": "#b48ead",
+      "shadow": "#141216"
+    },
+    "ansi": ["#211d22", "#d08770", "#a3be8c", "#ebcb8b", "#8fbcbb", "#b48ead", "#c8a27a", "#e6dcd2", "#4a3f46", "#d98a54", "#b4cf9e", "#f3d69b", "#a3cecd", "#c5a1bf", "#ddb892", "#fff1e6"],
+    "integrations": {
+      "gtk": "Breeze-Dark",
+      "icons": "Papirus-Dark",
+      "vscode": "Bearded Theme Coffee",
+      "pi": "bearded-coffee-night"
+    },
+    "overrides": {
+      "hypr": {"border_alpha": "aa", "shadow_alpha": "ee", "shadow_inactive_alpha": "88"},
+      "waybar": {"window_opacity": "0.88", "red_opacity": "0.25", "red_opacity2": "0.45"},
+      "rofi": {"window_opacity": "0.90", "prompt_fg": "#19161a"},
+      "dunst": {"transparency": "10", "critical_fg": "#fff1e6"},
+      "wlogout": {"window_opacity": "0.88", "button_border": "transparent", "shadow": "#000000", "shadow_opacity": "0.30", "hover_opacity": "0.18"},
+      "hyprlock": {"brightness": "0.65", "vibrancy": "0.2", "time_shadow_passes": "2", "time_shadow_size": "3", "date_shadow_passes": "1", "date_shadow_size": "2", "placeholder": "#b7a89a"},
+      "pi": {"card": "#1d1a1f", "export_bg": "#141216"}
+    }
+  },
+  "light": {
+    "colors": {
+      "bg": "#e4dad0",
+      "bg1": "#d9cdc0",
+      "bg2": "#cdbfb0",
+      "bg3": "#b8a694",
+      "sel": "#c7b6a3",
+      "fg": "#1e1610",
+      "fg_ui": "#2b211a",
+      "fg_muted": "#4d3d32",
+      "dim": "#6b5a4e",
+      "accent": "#8c522c",
+      "caramel": "#7a4624",
+      "coffee": "#6e4a31",
+      "cream": "#ece3da",
+      "red": "#9e3b24",
+      "green": "#38663a",
+      "yellow": "#8a5f14",
+      "blue": "#2f577a",
+      "purple": "#6e477d",
+      "shadow": "#2b211a"
+    },
+    "ansi": ["#1e1610", "#8c2f1b", "#2b542d", "#784f0d", "#224869", "#5c376b", "#5c3b24", "#3b2e24", "#57483d", "#a33a22", "#38663a", "#8a5c12", "#2f577a", "#6e477d", "#754c2e", "#1e1610"],
+    "integrations": {
+      "gtk": "Breeze",
+      "icons": "Papirus-Dark",
+      "vscode": "Bearded Theme Coffee Cream",
+      "pi": "bearded-coffee-light"
+    },
+    "overrides": {
+      "hypr": {"caramel": "#9e633b", "border_alpha": "cc", "shadow_alpha": "44", "shadow_inactive_alpha": "22"},
+      "waybar": {"bg2": "#d6c8ba", "bg3": "#c8b8a7", "sel": "#b8a694", "peach": "#9e633b", "window_opacity": "0.92", "red_opacity": "0.20", "red_opacity2": "0.38"},
+      "rofi": {"window_opacity": "0.94", "prompt_fg": "#f4ece4"},
+      "dunst": {"transparency": "8", "coffee": "#855a3c", "critical_fg": "#2b211a"},
+      "wlogout": {"bg2": "#d9cdc0", "bg3": "#cdbfb0", "logout_border": "#9e633b", "window_opacity": "0.90", "button_border": "#b8a694", "shadow_opacity": "0.14", "hover_opacity": "0.16", "lock_fg": "#7a4624"},
+      "hyprlock": {"brightness": "0.78", "vibrancy": "0.12", "shadow": "#e4dad0", "time_shadow_passes": "1", "time_shadow_size": "2", "date_shadow_passes": "0", "date_shadow_size": "2", "placeholder": "#6b5a4e"},
+      "pi": {"coffee": "#8c522c", "card": "#ece3da", "export_bg": "#e4dad0"}
+    }
+  }
+}

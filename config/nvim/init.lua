@@ -44,20 +44,15 @@ require("lsp")          -- Language Server Protocol
 require("completion")   -- Autocompletion
 require("cp")           -- Competitive programming helpers
 
--- Sync Coffee dark/light theme with ~/.cache/hyprland/theme (live-reloaded via SIGUSR1)
-local function apply_coffee_theme()
-  local cache = os.getenv("XDG_CACHE_HOME") or ((os.getenv("HOME") or "") .. "/.cache")
-  local f = io.open(cache .. "/hyprland/theme", "r")
-  local mode = f and (f:read("*l") or ""):gsub("%s+", "") or "dark"
-  if f then f:close() end
-  vim.o.background = (mode == "light") and "light" or "dark"
-  vim.cmd.colorscheme("coffee")
+-- Read the same machine-local selection as Hyprland; live-reload via SIGUSR1.
+local function apply_desktop_theme()
+  vim.cmd.colorscheme("desktop")
   local ok, lualine = pcall(require, "lualine")
   if ok then lualine.setup({ options = { theme = "auto" } }) end
 end
 
-apply_coffee_theme()
+apply_desktop_theme()
 vim.api.nvim_create_autocmd("Signal", {
   pattern = "SIGUSR1",
-  callback = vim.schedule_wrap(apply_coffee_theme),
+  callback = vim.schedule_wrap(apply_desktop_theme),
 })

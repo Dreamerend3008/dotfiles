@@ -1,0 +1,10 @@
+return {
+    active_border = { "rgba(@accent_hex@ff)", "rgba(@caramel_hex@ff)" },
+    inactive_border = "rgba(@bg3_hex@@border_alpha@)",
+    shadow = "rgba(@shadow_hex@@shadow_alpha@)",
+    shadow_inactive = "rgba(@shadow_hex@@shadow_inactive_alpha@)",
+    group_active = "rgba(@accent_hex@ff)",
+    group_inactive = "rgba(@bg3_hex@@border_alpha@)",
+    group_locked_active = "rgba(@yellow_hex@ff)",
+    group_text = "rgb(@fg_ui_rgb@)",
+}

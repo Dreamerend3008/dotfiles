@@ -1,4 +1,4 @@
-# Hyprlock — Coffee Dark
+# Shared Hyprlock layout; palette supplied by Home Manager.
 
 general {
     hide_cursor = true
@@ -24,44 +24,44 @@ background {
     blur_size = 8
     noise = 0.02
     contrast = 0.9
-    brightness = 0.65
-    vibrancy = 0.2
+    brightness = @brightness@
+    vibrancy = @vibrancy@
     vibrancy_darkness = 0.0
 }
 
 label {
     monitor =
     text = $TIME
-    color = rgb(244, 239, 233)
+    color = rgb(@fg_ui_rgb@)
     font_size = 90
     font_family = Fira Sans Bold
     position = 0, 200
     halign = center
     valign = center
-    shadow_passes = 2
-    shadow_size = 3
-    shadow_color = rgb(20, 18, 22)
+    shadow_passes = @time_shadow_passes@
+    shadow_size = @time_shadow_size@
+    shadow_color = rgb(@shadow_rgb@)
     shadow_boost = 0.5
 }
 
 label {
     monitor =
     text = cmd[update:3600000] echo "$(date +'%A, %B %d %Y')"
-    color = rgb(183, 168, 154)
+    color = rgb(@fg_muted_rgb@)
     font_size = 22
     font_family = Fira Sans
     position = 0, 120
     halign = center
     valign = center
-    shadow_passes = 1
-    shadow_size = 2
-    shadow_color = rgb(20, 18, 22)
+    shadow_passes = @date_shadow_passes@
+    shadow_size = @date_shadow_size@
+    shadow_color = rgb(@shadow_rgb@)
 }
 
 label {
     monitor =
     text = Hello, Harry
-    color = rgb(217, 138, 84)
+    color = rgb(@accent_rgb@)
     font_size = 18
     font_family = Fira Sans
     position = 0, 40
@@ -77,18 +77,18 @@ input-field {
     dots_spacing = 0.15
     dots_center = true
     dots_rounding = -1
-    outer_color = rgb(217, 138, 84)
-    inner_color = rgb(25, 22, 26)
-    font_color = rgb(244, 239, 233)
+    outer_color = rgb(@accent_rgb@)
+    inner_color = rgb(@bg_rgb@)
+    font_color = rgb(@fg_ui_rgb@)
     fade_on_empty = false
     fade_timeout = 1000
-    placeholder_text = <span foreground="#b7a89a">  Enter Password...</span>
+    placeholder_text = <span foreground="@placeholder@">  Enter Password...</span>
     hide_input = false
     rounding = 12
-    check_color = rgb(163, 190, 140)
-    fail_color = rgb(208, 135, 112)
+    check_color = rgb(@green_rgb@)
+    fail_color = rgb(@red_rgb@)
     fail_text = <i>$FAIL <b>($ATTEMPTS)</b></i>
-    capslock_color = rgb(235, 203, 139)
+    capslock_color = rgb(@yellow_rgb@)
     numlock_color = -1
     bothlock_color = -1
     invert_numlock = false
@@ -101,7 +101,7 @@ input-field {
 label {
     monitor =
     text = 󰌾
-    color = rgb(200, 162, 122)
+    color = rgb(@coffee_rgb@)
     font_size = 24
     font_family = MesloLGS Nerd Font
     position = 0, -130

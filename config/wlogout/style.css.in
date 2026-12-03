@@ -1,0 +1,65 @@
+/* Shared Wlogout layout; palette supplied by Home Manager. */
+
+window {
+    font-family: "Fira Sans", "Inter", sans-serif;
+    font-size: 14px;
+    color: @fg_ui@;
+    background-color: rgba(@bg_rgb@, @window_opacity@);
+}
+
+button {
+    background-color: @bg2@;
+    color: @fg_ui@;
+    border: 2px solid @button_border@;
+    border-radius: 12px;
+    margin: 12px;
+    padding: 0;
+    outline: none;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+    box-shadow: 0 4px 12px rgba(@shadow_rgb@, @shadow_opacity@);
+    transition: all 0.25s ease-in-out;
+}
+
+button:hover,
+button:focus {
+    background-color: @bg3@;
+    outline: none;
+}
+
+#lock:hover {
+    background-color: rgba(@accent_rgb@, @hover_opacity@);
+    border-color: @accent@;
+    color: @lock_fg@;
+}
+
+#logout:hover {
+    background-color: rgba(@logout_border_rgb@, @hover_opacity@);
+    border-color: @logout_border@;
+    color: @caramel@;
+}
+
+#suspend:hover {
+    background-color: rgba(@blue_rgb@, @hover_opacity@);
+    border-color: @blue@;
+    color: @blue@;
+}
+
+#reboot:hover {
+    background-color: rgba(@green_rgb@, @hover_opacity@);
+    border-color: @green@;
+    color: @green@;
+}
+
+#shutdown:hover {
+    background-color: rgba(@red_rgb@, @hover_opacity@);
+    border-color: @red@;
+    color: @red@;
+}
+
+#hibernate:hover {
+    background-color: rgba(@purple_rgb@, @hover_opacity@);
+    border-color: @purple@;
+    color: @purple@;
+}

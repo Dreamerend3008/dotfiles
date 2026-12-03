@@ -23,7 +23,7 @@ session_init() (
         tmp="$(mktemp "${SESSION_FILE}.XXXXXX")"
         trap 'rm -f "${tmp}"' EXIT
         jq -n --arg theme "${theme}" --argjson index "${index}" \
-            '{theme: $theme, eyecare: "warm", gamemode: false, wallpaper_index: $index}' > "${tmp}"
+            '{theme_family: "coffee", theme: $theme, eyecare: "warm", gamemode: false, wallpaper_index: $index}' > "${tmp}"
         mv "${tmp}" "${SESSION_FILE}"
     fi
     jq -e 'type == "object"' "${SESSION_FILE}" >/dev/null
@@ -31,13 +31,18 @@ session_init() (
 
 session_get() {
     session_init
-    jq -r --arg key "$1" '.[$key] | if . == null then empty else . end' "${SESSION_FILE}"
+    jq -r --arg key "$1" 'if .[$key] == null then (if $key == "theme_family" then "coffee" elif $key == "theme" then "dark" else empty end) else .[$key] end' "${SESSION_FILE}"
 }
 
 session_set() (
     local key="$1" value="$2"
     case "${key}:${value}" in
         theme:dark|theme:light|eyecare:off|eyecare:warm|eyecare:warmer|eyecare:cool|gamemode:true|gamemode:false) ;;
+        theme_family:*)
+            [[ "${value}" =~ ^[a-z][a-z0-9_-]*$ ]] || return 1
+            local themes="${XDG_CONFIG_HOME:-${HOME}/.config}/desktop-themes/${value}"
+            [[ -f "${themes}/dark/integrations.json" && -f "${themes}/light/integrations.json" ]] || return 1
+            ;;
         keyboard_layout:*) [[ "${value}" =~ ^[a-z][a-z0-9_]*(,[a-z][a-z0-9_]*)*$ ]] || return 1 ;;
         keyboard_model:*) [[ "${value}" =~ ^[a-zA-Z0-9_-]+$ ]] || return 1 ;;
         wallpaper_index:*) [[ "${value}" =~ ^[0-9]+$ ]] || return 1 ;;
@@ -61,7 +66,7 @@ if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
         get)
             session_init
             # ponytail: jq is already installed; no second JSON parser in Lua.
-            jq -r '[.theme // "dark", .eyecare // "warm", .gamemode // false, .keyboard_layout // "us,es", .keyboard_model // "pc105"][]' "${SESSION_FILE}"
+            jq -r '[.theme // "dark", .eyecare // "warm", .gamemode // false, .keyboard_layout // "us,es", .keyboard_model // "pc105", .theme_family // "coffee"][]' "${SESSION_FILE}"
             ;;
         *) echo "Usage: session.sh [get]" >&2; exit 1 ;;
     esac

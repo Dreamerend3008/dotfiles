@@ -1,4 +1,4 @@
-/* Shared Waybar layout — colors supplied by style-{dark,light}.css */
+/* Shared Waybar layout — colors supplied by the selected desktop palette. */
 
 * {
     font-family: "Fira Sans", "MesloLGS Nerd Font", sans-serif;

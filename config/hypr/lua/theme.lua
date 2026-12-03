@@ -1,29 +1,7 @@
 local session = require("lua/session")
 
-local palettes = {
-    dark = {
-        active_border = { "rgba(d98a54ff)", "rgba(ddb892ff)" },
-        inactive_border = "rgba(342e35aa)",
-        shadow = "rgba(141216ee)",
-        shadow_inactive = "rgba(14121688)",
-        group_active = "rgba(d98a54ff)",
-        group_inactive = "rgba(342e35aa)",
-        group_locked_active = "rgba(ebcb8bff)",
-        group_text = "rgb(244, 239, 233)",
-    },
-    light = {
-        active_border = { "rgba(8c522cff)", "rgba(9e633bff)" },
-        inactive_border = "rgba(b8a694cc)",
-        shadow = "rgba(2b211a44)",
-        shadow_inactive = "rgba(2b211a22)",
-        group_active = "rgba(8c522cff)",
-        group_inactive = "rgba(b8a694cc)",
-        group_locked_active = "rgba(8a5f14ff)",
-        group_text = "rgb(43, 33, 26)",
-    },
-}
-
-local p = palettes[session.theme]
+local config_home = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
+local p = dofile(config_home .. "/desktop-themes/" .. session.theme_family .. "/" .. session.theme .. "/hypr.lua")
 
 hl.config({
     general = {

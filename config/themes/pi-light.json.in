@@ -1,22 +1,23 @@
 {
   "$schema": "https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/src/modes/interactive/theme/theme-schema.json",
-  "name": "bearded-coffee-light",
+  "name": "@pi_name@",
+  "appearance": "light",
   "vars": {
-    "bg": "#e4dad0",
-    "panel": "#d9cdc0",
-    "panel2": "#cdbfb0",
-    "panel3": "#b8a694",
-    "textMain": "#1e1610",
-    "muted": "#4d3d32",
-    "dim": "#6b5a4e",
-    "coffee": "#8c522c",
-    "coffeeBright": "#7a4624",
-    "cream": "#ece3da",
-    "rose": "#9e3b24",
-    "green": "#38663a",
-    "yellow": "#8a5f14",
-    "blue": "#2f577a",
-    "lavender": "#6e477d"
+    "bg": "@bg@",
+    "panel": "@bg1@",
+    "panel2": "@bg2@",
+    "panel3": "@bg3@",
+    "textMain": "@fg@",
+    "muted": "@fg_muted@",
+    "dim": "@dim@",
+    "coffee": "@coffee@",
+    "coffeeBright": "@caramel@",
+    "cream": "@cream@",
+    "rose": "@red@",
+    "green": "@green@",
+    "yellow": "@yellow@",
+    "blue": "@blue@",
+    "lavender": "@purple@"
   },
   "colors": {
     "accent": "coffee",
@@ -72,8 +73,8 @@
     "bashMode": "yellow"
   },
   "export": {
-    "pageBg": "#e4dad0",
-    "cardBg": "#ece3da",
-    "infoBg": "#d9cdc0"
+    "pageBg": "@export_bg@",
+    "cardBg": "@card@",
+    "infoBg": "@bg1@"
   }
 }

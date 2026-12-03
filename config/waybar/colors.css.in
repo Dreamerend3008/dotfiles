@@ -1,0 +1,20 @@
+/* Shared desktop palette. */
+@define-color base      @bg@;
+@define-color pill_bg   rgba(@bg_rgb@, @window_opacity@);
+@define-color surface0  @bg2@;
+@define-color surface1  @bg3@;
+@define-color border    @sel@;
+@define-color text      @fg_ui@;
+@define-color subtext0  @dim@;
+@define-color subtext1  @fg_muted@;
+@define-color accent    @accent@;
+@define-color caramel   @caramel@;
+@define-color coffee    @coffee@;
+@define-color blue      @blue@;
+@define-color teal      @green@;
+@define-color green     @green@;
+@define-color yellow    @yellow@;
+@define-color peach     @peach@;
+@define-color red       @red@;
+@define-color red_glow  rgba(@red_rgb@, @red_opacity@);
+@define-color red_glow2 rgba(@red_rgb@, @red_opacity2@);
