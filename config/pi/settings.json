@@ -15,10 +15,6 @@
     "azure-foundry/gpt-5.6-sol",
     "azure-foundry/gpt-5.6-terra",
     "azure-foundry/gpt-5.6-luna",
-    "antigravity/gpt-oss-120b",
-    "antigravity/gemini-4-neon",
-    "antigravity/gemini-4-argon",
-    "antigravity/gemini-4-hydrogen"
   ],
   "lastChangelogVersion": "1.8.0",
   "packages": [
@@ -28,7 +24,6 @@
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
-    "{\"source\":\"git:github.com/Tiziano-AI/pi-multiagent\",\"scope\":\"user\"}": "0.9.8"
   },
   "hideThinkingBlock": true
 }
