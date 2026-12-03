@@ -275,9 +275,9 @@ For keybinds, see `cheatSheet.md`.
 
 #### Optional Hyprlock fingerprint unlock
 
-Fingerprint authentication is **disabled by default** in both lock screen themes. Password authentication remains enabled; no fingerprint reader or `fprintd` is required unless you opt in.
+Both lock screen themes enable password authentication and Hyprlock's native fingerprint support **in parallel**: either method can unlock, without requiring the other. The same configs work on computers without a fingerprint reader or `fprintd`; the unavailable fingerprint backend leaves password unlock available.
 
-To enable it on Arch / CachyOS with a supported fingerprint reader:
+Fingerprint hardware and enrollment are optional. On Arch / CachyOS with a supported reader:
 
 ```bash
 sudo pacman -S fprintd
@@ -285,13 +285,15 @@ fprintd-enroll
 fprintd-verify
 ```
 
-After verification succeeds, set `auth.fingerprint.enabled = true` in **both** `config/hypr/hyprlock.conf` and `config/hypr/hyprlock-light.conf` (the `enabled` line inside the nested `auth { fingerprint { ... } }` block), then apply:
+Hyprlock talks to `fprintd` directly. Do **not** add `pam_fprintd.so` to `/etc/pam.d/hyprlock` for this feature: it makes the password authentication path attempt fingerprint authentication too. Keep the distribution's password PAM configuration. If you previously added a fingerprint line, back up the file and remove only that line with `sudoedit /etc/pam.d/hyprlock`.
 
-```bash
-home-manager switch --flake ~/dotfiles
-```
+Apply config changes with `home-manager switch --flake ~/dotfiles`, then test password and fingerprint unlock separately. To turn off fingerprint attempts entirely, set `enabled = false` inside the `auth { fingerprint { ... } }` block in both `config/hypr/hyprlock.conf` and `config/hypr/hyprlock-light.conf`; leave `pam.enabled = true`. Messages and `retry_delay` (milliseconds) can be adjusted in the fingerprint blocks.
 
-Hyprlock uses `fprintd` directly alongside password authentication, so no PAM edits are needed for this feature. Keep password unlock available and test both methods before relying on fingerprint unlock. To disable it, set both `enabled` lines back to `false` and reapply. The messages and `retry_delay` (milliseconds) can be adjusted in the same blocks.
+#### Boot login versus lock screen
+
+The display manager uses its own PAM service, separate from Hyprlock. On this machine it is Plasma Login Manager (`/etc/pam.d/plasmalogin`). A service-specific `auth sufficient pam_fprintd.so` before the password stack allows fingerprint **or** password, but does not make them run in parallel. With this setup, select your user and submit an empty password to start fingerprint login; password fallback follows failed or timed-out fingerprint verification. Do not make fingerprint `required` if either method should suffice, or modify shared `system-auth` just for the greeter.
+
+A password prompt for KWallet or GNOME Keyring after fingerprint login is separate: a fingerprint cannot decrypt a password-protected wallet. Avoid removing wallet encryption just to suppress that prompt.
 
 ### Neovim
 
