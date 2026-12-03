@@ -12,6 +12,7 @@
     "xhigh": 16384
   },
   "enabledModels": [
+    "azure-foundry/gpt-6-1.sol",
     "azure-foundry/gpt-5.6-sol",
     "azure-foundry/gpt-5.6-terra",
     "azure-foundry/gpt-5.6-luna"
